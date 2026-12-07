@@ -16,6 +16,12 @@ Extend an existing hybrid cloud infrastructure to a second Azure region using Gl
 | Azure Spoke VNet | 10.30.0.0/16 |
 | Azure spoke VM | 10.30.1.4 |
 
+## Network Topology
+
+![Hybrid Hub-and-Spoke Architecture](topology.png)
+
+[Download editable Draw.io topology](topology.drawio)
+
 ## Implementation
 
 1. Deploy a spoke VNet in a different Azure region.
