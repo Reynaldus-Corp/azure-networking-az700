@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Hybrid topology" id="hybrid">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;fontSize=23;" value="&lt;b&gt;AZ-700 | Lab 01 — Hybrid hub-and-spoke&lt;/b&gt;&lt;br&gt;Global VNet peering • Site-to-site IPsec • NVA transit" vertex="1">
+          <mxGeometry height="65" width="1280" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#F0F7FF;strokeColor=#0078D4;verticalAlign=top;fontSize=20;spacingTop=12;" value="&lt;b&gt;Microsoft Azure&lt;/b&gt;" vertex="1">
+          <mxGeometry height="650" width="890" x="430" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="onprem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#F5F5F5;strokeColor=#666666;verticalAlign=top;spacingTop=15;" value="&lt;b&gt;On-premises | EVE-NG&lt;/b&gt;&lt;br&gt;192.168.10.0/24" vertex="1">
+          <mxGeometry height="650" width="330" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#E1EFFF;strokeColor=#0078D4;verticalAlign=top;spacingTop=12;" value="&lt;b&gt;Hub VNet — vnet-devfest-hybrid&lt;/b&gt;&lt;br&gt;10.20.0.0/16 | US East region" vertex="1">
+          <mxGeometry height="550" width="400" x="450" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EDE5FA;strokeColor=#9673A6;verticalAlign=top;spacingTop=12;" value="&lt;b&gt;Spoke VNet — devfest-spoke&lt;/b&gt;&lt;br&gt;10.30.0.0/16 | Canada Central region" vertex="1">
+          <mxGeometry height="550" width="400" x="900" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="lan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#666666;" value="&lt;b&gt;onprem-linux&lt;/b&gt;&lt;br&gt;192.168.10.20" vertex="1">
+          <mxGeometry height="75" width="220" x="95" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="fgt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#F8CECC;strokeColor=#B85450;" value="&lt;b&gt;FortiGate VM&lt;/b&gt;&lt;br&gt;DevFest-Test | IPsec peer" vertex="1">
+          <mxGeometry height="85" width="220" x="95" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="vpnsub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#6C8EBF;verticalAlign=top;spacingTop=8;dashed=1;" value="&lt;b&gt;snet-vpn | 10.20.1.0/24&lt;/b&gt;" vertex="1">
+          <mxGeometry height="210" width="360" x="470" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="nva" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="&lt;b&gt;vm-azure-vpn&lt;/b&gt;&lt;br&gt;Ubuntu / strongSwan NVA&lt;br&gt;10.20.1.4&lt;br&gt;NIC + Linux IP forwarding enabled" vertex="1">
+          <mxGeometry height="105" width="320" x="490" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#6C8EBF;" value="&lt;b&gt;vm-azure-web&lt;/b&gt;&lt;br&gt;10.20.2.4&lt;br&gt;Workload subnet" vertex="1">
+          <mxGeometry height="85" width="280" x="510" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="work" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#9673A6;verticalAlign=top;spacingTop=8;dashed=1;" value="&lt;b&gt;devfest-spoke-workload&lt;/b&gt;" vertex="1">
+          <mxGeometry height="210" width="360" x="920" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="vm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#E1D5E7;strokeColor=#9673A6;" value="&lt;b&gt;vm-azure-spoke&lt;/b&gt;&lt;br&gt;10.30.1.4&lt;br&gt;NSG: nsg-spoke-workload" vertex="1">
+          <mxGeometry height="105" width="300" x="950" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="udr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFF2CC;strokeColor=#D6B656;" value="&lt;b&gt;Spoke route table (UDR)&lt;/b&gt;&lt;br&gt;192.168.10.0/24 → Virtual appliance&lt;br&gt;Next hop: 10.20.1.4" vertex="1">
+          <mxGeometry height="85" width="300" x="950" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="lan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;endArrow=block;startArrow=block;strokeColor=#666666;" target="fgt" value="LAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="fgt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;endArrow=block;startArrow=block;strokeColor=#009966;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="nva" value="IPsec S2S">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="nva" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;endArrow=block;startArrow=block;strokeColor=#0078D4;" target="web" value="Hub traffic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="nva" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;endArrow=block;startArrow=block;strokeColor=#009966;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="vm" value="Global peering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;endArrow=block;startArrow=block;dashed=1;startArrow=none;endArrow=none;strokeColor=#D6B656;" target="udr" value="Subnet association">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="selectors" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#999999;fontSize=13;" value="&lt;b&gt;IPsec Phase 2 selectors&lt;/b&gt;&lt;br&gt;192.168.10.0/24 ↔ 10.20.2.4/32&lt;br&gt;192.168.10.0/24 ↔ 10.30.1.4/32" vertex="1">
+          <mxGeometry height="110" width="300" x="55" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#F5F5F5;strokeColor=#999999;align=left;spacingLeft=12;fontSize=13;" value="&lt;b&gt;Security and routing notes&lt;/b&gt;&lt;br&gt;Peering: VNet access + forwarded traffic in both directions; no managed gateway transit required.&lt;br&gt;NVA NSG: explicit outbound ICMP from on-prem to spoke; reverse-direction permissions required.&lt;br&gt;Spoke NSG: explicit inbound/outbound ICMP for on-prem prefix. No SNAT used." vertex="1">
+          <mxGeometry height="100" width="880" x="440" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;" value="&lt;b&gt;Validation&lt;/b&gt;&lt;br&gt;On-prem ↔ spoke: ICMP passed&lt;br&gt;Spoke → on-prem: 0% loss&lt;br&gt;Legacy IKEv1/DES: lab only" vertex="1">
+          <mxGeometry height="110" width="300" x="55" y="625" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
